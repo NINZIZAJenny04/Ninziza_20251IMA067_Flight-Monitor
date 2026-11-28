@@ -52,6 +52,7 @@ The dataset contains the following nine fields:
 | **Total** | **500** |
 
 The dataset was checked for duplicate flight records and examined for flight status and delay information.
+- Inconsistent records identified: 115 (these records require further review during the data-cleaning phase).
 
 ## 6. Date Collected
 

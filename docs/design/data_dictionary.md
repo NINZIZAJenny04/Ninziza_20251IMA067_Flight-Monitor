@@ -58,3 +58,21 @@ Stores information about the actual departure and flight status.
 | ACTUAL_DEPARTURE_TIME | Actual departure time of the flight | — | No | No |
 | FLIGHT_STATUS | Current status of the flight | — | Yes | No |
 | DELAY_MINUTES | Number of minutes the flight was delayed | — | No | No |
+
+## Referential Actions (Foreign Key Delete Rules)
+| Foreign Key Relationship | Delete Rule | Reason |
+
+| FLIGHT.AIRLINE_ID → AIRLINE.AIRLINE_ID | NO ACTION (default) | Prevents deleting an airline that has flights. |
+| FLIGHT.ORIGIN_AIRPORT_ID → AIRPORT.AIRPORT_ID | NO ACTION (default) | Prevents deleting an airport used as a flight origin. |
+| FLIGHT.DESTINATION_AIRPORT_ID → AIRPORT.AIRPORT_ID | NO ACTION (default) | Prevents deleting an airport used as a destination. |
+| FLIGHT_SCHEDULE.FLIGHT_ID → FLIGHT.FLIGHT_ID | NO ACTION (default) | Prevents deleting a flight that has schedules. |
+| FLIGHT_PERFORMANCE.SCHEDULE_ID → FLIGHT_SCHEDULE.SCHEDULE_ID | ON DELETE CASCADE | Deletes performance records when their schedule is deleted. |
+### Explanation of Referential Actions
+
+- NO ACTION: Parent records cannot be deleted while child records reference them.
+- ON DELETE CASCADE: Deleting a flight schedule automatically deletes its related performance records.
+- ON DELETE SET NULL: Not used because the foreign key columns in this design are mandatory (NOT NULL).
+
+### Key Updates
+
+Oracle does not support ON UPDATE CASCADE. If a primary key needs to change, the related foreign keys must be updated carefully in a controlled transaction.

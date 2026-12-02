@@ -68,5 +68,24 @@ WHERE PERFORMANCE_ID = 9999;
 **Result:** The query returned 0, confirming that the related performance record was automatically deleted.
 
 **Conclusion:** The test passed. The ON DELETE CASCADE rule works correctly.
+## 7. Index Testing and Execution Plan
+
+**Test:** Checked whether Oracle uses an index when searching for a flight by its flight number.
+
+**SQL query:**
+```sql
+EXPLAIN PLAN FOR
+SELECT *
+FROM FLIGHT
+WHERE FLIGHT_NUMBER = 'WB140';
+```
+
+**Execution plan result:**
+
+- INDEX UNIQUE SCAN
+- TABLE ACCESS BY INDEX ROWID
+- Index used: UQ_FLIGHT_NUMBER
+
+**Conclusion:** The test passed. Oracle used the UQ_FLIGHT_NUMBER index to find the requested flight instead of performing a full table scan.
 
 The temporary test records were deleted, and the changes were committed.

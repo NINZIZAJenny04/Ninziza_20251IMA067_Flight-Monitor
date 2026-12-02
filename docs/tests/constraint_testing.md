@@ -48,3 +48,25 @@ WHERE AIRLINE_ID = 1;
 **Result:** ORA-02292: integrity constraint (RWA_PROJECT.FK_FLIGHT_AIRLINE) violated - child record found.
 
 **Conclusion:** The test passed. Oracle prevented the deletion because related flight records exist, confirming that the NO ACTION delete rule works correctly.
+## 6. CASCADE Delete Rule Test
+
+**Test:** Created temporary schedule and performance records using ID 9999, then deleted the temporary schedule.
+
+**SQL command:**
+```sql
+DELETE FROM FLIGHT_SCHEDULE
+WHERE SCHEDULE_ID = 9999;
+```
+
+**Verification command:**
+```sql
+SELECT COUNT(*) AS REMAINING_PERFORMANCE
+FROM FLIGHT_PERFORMANCE
+WHERE PERFORMANCE_ID = 9999;
+```
+
+**Result:** The query returned 0, confirming that the related performance record was automatically deleted.
+
+**Conclusion:** The test passed. The ON DELETE CASCADE rule works correctly.
+
+The temporary test records were deleted, and the changes were committed.

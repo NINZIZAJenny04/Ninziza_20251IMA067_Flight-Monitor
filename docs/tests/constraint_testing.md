@@ -120,6 +120,7 @@ WHERE ROWNUM <= 5;
 ```
 
 **Result:** The query successfully returned five flight records containing flight details, airline information, origin, destination, scheduled and actual departure times, flight status, and delay minutes.
+**Conclusion:** The test passed. The flight reporting view successfully combines information from the related database tables and displays it for reporting purposes.
 
 ## 10. Flight Summary View Test
 
@@ -142,4 +143,23 @@ FROM VW_FLIGHT_SUMMARY;
 
 **Conclusion:** The test passed. The flight summary view successfully provides flight counts and average delay information for each status.
 
-**Conclusion:** The test passed. The flight reporting view successfully combines information from the related database tables and displays it for reporting purposes.
+## 11. Read-Only View Test
+
+**View tested:** VW_AIRLINE_PROTECTED
+
+**Read query:**
+```sql
+SELECT *
+FROM VW_AIRLINE_PROTECTED;
+```
+
+**Update test:**
+```sql
+UPDATE VW_AIRLINE_PROTECTED
+SET AIRLINE_NAME = 'Test Airline'
+WHERE AIRLINE_ID = 1;
+```
+
+**Result:** Oracle returned ORA-42399: cannot perform a DML operation on a read-only view.
+
+**Conclusion:** The test passed. The view allows users to retrieve airline information but prevents modifications through the view because it was created using WITH READ ONLY.

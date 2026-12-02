@@ -35,3 +35,16 @@ The database uses the following delete rules to maintain referential integrity.
 - CASCADE automatically deletes related performance records when their schedule record is deleted.
 
 The delete rules were verified using Oracle's USER_CONSTRAINTS data dictionary view.
+## 5. NO ACTION Delete Rule Test
+
+**Test:** Attempted to delete the airline record with AIRLINE_ID = 1 while flight records still referenced it.
+
+**SQL command:**
+```sql
+DELETE FROM AIRLINE
+WHERE AIRLINE_ID = 1;
+```
+
+**Result:** ORA-02292: integrity constraint (RWA_PROJECT.FK_FLIGHT_AIRLINE) violated - child record found.
+
+**Conclusion:** The test passed. Oracle prevented the deletion because related flight records exist, confirming that the NO ACTION delete rule works correctly.

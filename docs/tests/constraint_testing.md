@@ -89,3 +89,22 @@ WHERE FLIGHT_NUMBER = 'WB140';
 **Conclusion:** The test passed. Oracle used the UQ_FLIGHT_NUMBER index to find the requested flight instead of performing a full table scan.
 
 The temporary test records were deleted, and the changes were committed.
+## 8. Second Index Test: Flight Schedule Date
+
+**Test:** Checked whether Oracle uses the date-and-time index when searching for schedules on a specific date.
+
+**SQL query:**
+```sql
+EXPLAIN PLAN FOR
+SELECT *
+FROM FLIGHT_SCHEDULE
+WHERE FLIGHT_DATE = DATE '2026-11-12';
+```
+
+**Execution plan result:**
+- INDEX RANGE SCAN
+- TABLE ACCESS BY INDEX ROWID BATCHED
+- Index used: IDX_SCHEDULE_DATE_TIME
+- Estimated rows: 63
+
+**Conclusion:** The test passed. Oracle used the IDX_SCHEDULE_DATE_TIME index to retrieve flight schedules for the selected date.

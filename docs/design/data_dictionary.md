@@ -41,7 +41,7 @@ Stores the details of each scheduled flight journey, including its origin, desti
 
 | Column | Data Type | Meaning | Key | Required | Unique |
 |---|---|---|---|---|---|
-| SCHEDULE_ID | NUMBER | Identifies each flight schedule | PK | Yes | Yes |
+| SCHEDULE_ID | NUMBER | Identifies each flight schedule | PK | Yes | no |
 | FLIGHT_ID | NUMBER | Identifies the flight being scheduled | FK | Yes | No |
 | ORIGIN_AIRPORT_ID | NUMBER | Identifies the departure airport | FK | Yes | No |
 | DESTINATION_AIRPORT_ID | NUMBER | Identifies the arrival airport | FK | Yes | No |

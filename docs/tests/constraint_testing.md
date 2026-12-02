@@ -108,3 +108,17 @@ WHERE FLIGHT_DATE = DATE '2026-11-12';
 - Estimated rows: 63
 
 **Conclusion:** The test passed. Oracle used the IDX_SCHEDULE_DATE_TIME index to retrieve flight schedules for the selected date.
+## 9. Flight Reporting View Test
+
+**View tested:** VW_FLIGHT_REPORTING
+
+**SQL query:**
+```sql
+SELECT *
+FROM VW_FLIGHT_REPORTING
+WHERE ROWNUM <= 5;
+```
+
+**Result:** The query successfully returned five flight records containing flight details, airline information, origin, destination, scheduled and actual departure times, flight status, and delay minutes.
+
+**Conclusion:** The test passed. The flight reporting view successfully combines information from the related database tables and displays it for reporting purposes.

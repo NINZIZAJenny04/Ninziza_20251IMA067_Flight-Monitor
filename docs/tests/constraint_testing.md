@@ -121,4 +121,25 @@ WHERE ROWNUM <= 5;
 
 **Result:** The query successfully returned five flight records containing flight details, airline information, origin, destination, scheduled and actual departure times, flight status, and delay minutes.
 
+## 10. Flight Summary View Test
+
+**View tested:** VW_FLIGHT_SUMMARY
+
+**SQL query:**
+```sql
+SELECT *
+FROM VW_FLIGHT_SUMMARY;
+```
+
+**Result:** The query returned flight statistics grouped by flight status, including total flights and average delay.
+
+| Flight Status | Total Flights | Average Delay |
+|---|---:|---:|
+| En-Route | 182 | 2.27 minutes |
+| Delayed | 132 | 89.69 minutes |
+| Landed | 179 | 2.73 minutes |
+| Scheduled | 7 | 0 minutes |
+
+**Conclusion:** The test passed. The flight summary view successfully provides flight counts and average delay information for each status.
+
 **Conclusion:** The test passed. The flight reporting view successfully combines information from the related database tables and displays it for reporting purposes.

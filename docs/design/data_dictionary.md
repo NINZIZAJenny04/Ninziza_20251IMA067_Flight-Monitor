@@ -41,7 +41,7 @@ Stores the details of each scheduled flight journey, including its origin, desti
 
 | Column | Data Type | Meaning | Key | Required | Unique |
 |---|---|---|---|---|---|
-| SCHEDULE_ID | NUMBER | Identifies each flight schedule | PK | Yes | no |
+| SCHEDULE_ID | NUMBER | Identifies each flight schedule | PK | Yes | yes |
 | FLIGHT_ID | NUMBER | Identifies the flight being scheduled | FK | Yes | No |
 | ORIGIN_AIRPORT_ID | NUMBER | Identifies the departure airport | FK | Yes | No |
 | DESTINATION_AIRPORT_ID | NUMBER | Identifies the arrival airport | FK | Yes | No |
@@ -55,7 +55,7 @@ Stores information about the actual departure and flight status.
 | Column | Data Type | Meaning | Key | Required | Unique |
 |---|---|---|---|---|---|
 | PERFORMANCE_ID | NUMBER | Identifies each performance record | PK | Yes | Yes |
-| SCHEDULE_ID | NUMBER | Identifies the related flight schedule | FK | Yes | Yes |
+| SCHEDULE_ID | NUMBER | Identifies the related flight schedule | FK | Yes | no |
 | ACTUAL_DEPARTURE_TIME | TIMESTAMP(6) | Actual departure time of the flight | — | No | No |
 | FLIGHT_STATUS | VARCHAR2(20) | Current status of the flight | CK | Yes | No |
 | DELAY_MINUTES | NUMBER | Number of minutes the flight was delayed | CK, DEFAULT 0 | Yes | No |

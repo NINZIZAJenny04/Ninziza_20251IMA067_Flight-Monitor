@@ -125,4 +125,36 @@ The expected result is a functional Oracle database system that organizes airlin
 - U.S. Bureau of Transportation Statistics: https://www.transtats.bts.gov/ONTIME/
 - Oracle Database Documentation: https://docs.oracle.com/en/database/oracle/oracle-database/21/
 
+
+---
+
+12. Phase IV: Database Implementation
+
+Phase IV implemented the normalized Oracle database for the RwandAir Flight Schedule and Delay Monitoring System.
+
+Main database tables:
+1. AIRLINE – Stores airline information.
+2. AIRPORT – Stores airport information.
+3. FLIGHT – Stores flight numbers and airline relationships.
+4. FLIGHT_SCHEDULE – Stores flight dates, routes, and scheduled departure times.
+5. FLIGHT_PERFORMANCE – Stores actual departure times, flight statuses, and delay minutes.
+
+Data loading:
+- 500 staging records were imported.
+- 25 airports were loaded.
+- 394 unique flights were loaded.
+- 500 flight schedules were created.
+- 500 flight performance records were created.
+
+Database objects:
+- Primary key and foreign key constraints.
+- Check constraints and delete rules.
+- Database indexes.
+- Reporting and summary views.
+
+Testing and documentation:
+- SQL scripts are available in database/ddl, database/dml, and database/tests.
+- The data dictionary is available in docs/design.
+- The ERD is available in docs/design.
+- Constraint testing results are documented in docs/tests/constraint_testing.md.
 Additional research references will be documented in "docs/research/research_log.md".

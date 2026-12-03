@@ -1,0 +1,25 @@
+-- Student Name: Ninziza Jenny Deborah
+-- Student ID: 20251IMA067
+-- Group: B
+-- Project: RwandAir Flight Schedule and Delay Monitoring System
+-- Phase V: Window Function 2 - Delay Comparison
+
+-- Business Question:
+-- How does each flight's delay compare with the previous flight?
+
+SELECT
+    FS.FLIGHT_DATE,
+    F.FLIGHT_NUMBER,
+    FP.DELAY_MINUTES,
+    LAG(FP.DELAY_MINUTES) OVER (
+        ORDER BY FS.FLIGHT_DATE, FS.SCHEDULED_DEPARTURE_TIME
+    ) AS PREVIOUS_FLIGHT_DELAY,
+    FP.DELAY_MINUTES - LAG(FP.DELAY_MINUTES) OVER (
+        ORDER BY FS.FLIGHT_DATE, FS.SCHEDULED_DEPARTURE_TIME
+    ) AS DELAY_DIFFERENCE
+FROM FLIGHT_PERFORMANCE FP
+JOIN FLIGHT_SCHEDULE FS
+    ON FP.SCHEDULE_ID = FS.SCHEDULE_ID
+JOIN FLIGHT F
+    ON FS.FLIGHT_ID = F.FLIGHT_ID
+ORDER BY FS.FLIGHT_DATE, FS.SCHEDULED_DEPARTURE_TIME;

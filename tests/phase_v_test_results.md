@@ -73,3 +73,19 @@ The recording and updating procedures were tested using `ROLLBACK`.
 The Phase V tests confirmed that the implemented procedures, functions, package, explicit cursor processing and analytical queries executed successfully.
 
 All ten PL/SQL objects were verified as VALID, and Oracle reported no compilation errors.
+
+## 8. SAVEPOINT Testing
+
+A SAVEPOINT test was performed to verify partial transaction rollback.
+
+- Created a savepoint named `BEFORE_TEST`.
+- Temporarily increased the delay minutes for schedule ID 213.
+- Executed `ROLLBACK TO BEFORE_TEST`.
+- Verified that the original record was restored.
+
+**Actual result:**
+- Schedule ID: 213
+- Flight status: En-Route
+- Delay minutes: 0
+
+**Status: PASS**

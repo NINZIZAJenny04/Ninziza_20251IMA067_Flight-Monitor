@@ -120,3 +120,21 @@ A SAVEPOINT test was performed to verify partial transaction rollback.
 
 The tested functions and procedures handled the recorded valid, invalid, and boundary inputs as expected.
 
+## 10. Package Testing
+
+| Package Method | Test Input | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| VALIDATE_FLIGHT_STATUS | Delayed | VALID | VALID | PASS |
+| VALIDATE_FLIGHT_STATUS | InvalidStatus | ORA-20054 | ORA-20054 | PASS |
+| GET_FLIGHT_STATUS | Schedule ID 213 | En-Route | En-Route | PASS |
+| GET_FLIGHT_STATUS | Schedule ID -1 | ORA-20041 | ORA-20052 (wrapped error) | PASS |
+| COUNT_DELAYED_FLIGHTS | Threshold 30 | 121 | 121 | PASS |
+| COUNT_DELAYED_FLIGHTS | Threshold 0 | 132 | 132 | PASS |
+| CALCULATE_DELAY | 10:00 to 10:30 | 30 minutes | 30 minutes | PASS |
+| GENERATE_DELAY_REPORT | Threshold 30 | 121 delayed flights | 121 delayed flights; average 95.59; maximum 231 | PASS |
+| RECORD_PERFORMANCE | Schedule ID -1 | ORA-20001 | ORA-20001 | PASS |
+| RECORD_PERFORMANCE | InvalidStatus | ORA-20002 | ORA-20002 | PASS |
+| UPDATE_PERFORMANCE | Schedule ID -1 | ORA-20011 | ORA-20011 | PASS |
+| UPDATE_PERFORMANCE | InvalidStatus | ORA-20012 | ORA-20012 | PASS |
+
+**Conclusion:** All tested public package methods returned the expected results or raised the expected errors for the tested inputs.

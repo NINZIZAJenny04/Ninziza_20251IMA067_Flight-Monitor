@@ -89,3 +89,34 @@ A SAVEPOINT test was performed to verify partial transaction rollback.
 - Delay minutes: 0
 
 **Status: PASS**
+## 9. Additional Edge-Case and Invalid-Input Testing
+
+### 9.1 Function Tests
+
+| Function | Test input | Actual result | Status |
+|---|---|---|---|
+| FN_VALIDATE_FLIGHT_STATUS | Delayed | VALID | PASS |
+| FN_VALIDATE_FLIGHT_STATUS | InvalidStatus | ORA-20061: Invalid flight status | PASS |
+| FN_CALCULATE_DELAY | Same scheduled and actual time | 0 minutes | PASS |
+| FN_CALCULATE_DELAY | 30-minute difference | 30 minutes | PASS |
+| FN_COUNT_DELAYED_FLIGHTS | Threshold 30 | 121 flights | PASS |
+| FN_COUNT_DELAYED_FLIGHTS | Threshold 0 | 132 flights | PASS |
+| FN_GET_FLIGHT_STATUS | Schedule ID 213 | En-Route | PASS |
+| FN_GET_FLIGHT_STATUS | Schedule ID -1 | ORA-20041: Invalid schedule ID | PASS |
+
+### 9.2 Procedure Tests
+
+| Procedure | Test input | Actual result | Status |
+|---|---|---|---|
+| PR_GENERATE_DELAY_REPORT | Minimum delay 30 | 121 flights, average 95.59 minutes, maximum 231 minutes | PASS |
+| PR_GENERATE_DELAY_REPORT | Minimum delay 0 | 132 flights, average 89.69 minutes, maximum 231 minutes | PASS |
+| PR_RECORD_FLIGHT_PERFORMANCE | Schedule ID -1 | ORA-20001: Schedule does not exist | PASS |
+| PR_RECORD_FLIGHT_PERFORMANCE | InvalidStatus | ORA-20002: Invalid flight status | PASS |
+| PR_UPDATE_FLIGHT_PERFORMANCE | Schedule ID -1 | ORA-20011: Schedule does not exist | PASS |
+| PR_UPDATE_FLIGHT_PERFORMANCE | InvalidStatus | ORA-20012: Invalid flight status | PASS |
+| PR_PROCESS_DELAYED_FLIGHTS | No parameters | 132 delayed records processed successfully | PASS |
+
+### 9.3 Testing Conclusion
+
+The tested functions and procedures handled the recorded valid, invalid, and boundary inputs as expected.
+

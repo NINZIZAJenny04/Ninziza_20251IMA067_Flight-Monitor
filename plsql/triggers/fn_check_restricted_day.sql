@@ -1,3 +1,4 @@
+
 /*
 Student Name: Ninziza Jenny Deborah
 Student ID: 20251IMA067
@@ -5,7 +6,11 @@ Group: B
 Project: RwandAir Flight Schedule and Delay Monitoring System
 Phase VI: Advanced Programming and Auditing
 File: fn_check_restricted_day.sql
-Description: Checks whether a given date is a weekday or public holiday.
+
+Description:
+Checks whether a given date is a weekday or public holiday.
+Weekdays and public holidays are restricted.
+Weekend dates that are not public holidays are allowed.
 */
 
 CREATE OR REPLACE FUNCTION FN_CHECK_RESTRICTED_DAY (
@@ -16,7 +21,7 @@ IS
     V_DAY VARCHAR2(10);
     V_HOLIDAY_COUNT NUMBER;
 BEGIN
-    -- Get the day of the week
+    -- Identify the day of the week
     V_DAY := TO_CHAR(
         P_CHECK_DATE,
         'DY',
@@ -29,15 +34,13 @@ BEGIN
     FROM HOLIDAYS
     WHERE TRUNC(HOLIDAY_DATE) = TRUNC(P_CHECK_DATE);
 
-    -- Weekdays and public holidays are denied
+    -- Deny weekdays and public holidays
     IF V_DAY IN ('MON', 'TUE', 'WED', 'THU', 'FRI')
        OR V_HOLIDAY_COUNT > 0 THEN
-
         RETURN 'DENIED';
-
     ELSE
         RETURN 'ALLOWED';
-
     END IF;
+
 END;
 /

@@ -138,3 +138,13 @@ The tested functions and procedures handled the recorded valid, invalid, and bou
 | UPDATE_PERFORMANCE | InvalidStatus | ORA-20012 | ORA-20012 | PASS |
 
 **Conclusion:** All tested public package methods returned the expected results or raised the expected errors for the tested inputs.
+
+### Window Function Test Results
+
+| Window Function | Test Result | Business Purpose |
+|---|---|---|
+| RANK() | 132 delayed flights ranked successfully. Highest delay: 231 minutes. | Identifies flights with the longest delays. |
+| LAG() | 500 records displayed with the previous flight's delay. | Compares delays between consecutive flights. |
+| SUM() OVER() | 500 records displayed with a running total of 12,741 minutes. | Tracks cumulative flight delays. |
+
+All three window function queries executed successfully.

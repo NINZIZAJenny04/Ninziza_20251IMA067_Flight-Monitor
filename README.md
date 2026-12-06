@@ -1,160 +1,301 @@
-# Ninziza_20251IMA067_Flight-Monitor
+# RwandAir Flight Schedule and Delay Monitoring System
 
-1. Student Information
-- Full Name: Ninziza Jenny Deborah
-- Student ID: 20251IMA067
-- Course Code: INSY 8311
-- Course Name: Database Development with PL/SQL
-- Project Type: Individual Project
-- Academic Year: 2026-2027
+## 1. Student Information
 
-2. Project Description
+- **Full Name:** Ninziza Jenny Deborah
+- **Student ID:** 20251IMA067
+- **Course Code:** INSY 8311
+- **Course Name:** Database Development with PL/SQL
+- **Group:** B
+- **Project Type:** Individual Project
+- **Academic Year:** 2026–2027
+- **Database:** Oracle Database 21c
+- **PDB Name:** `B_20251IMA067_NINZIZA_RWA_DB`
 
-Airline flight delays and schedule changes can cause inconvenience to passengers and difficulties in monitoring flight operations. This project aims to develop an Oracle database system to manage flight schedules, monitor delays, and record flight statuses using RwandAir as a case study.
+## 2. Project Description
 
-3. Problem Statement
+This project develops an Airline Flight Schedule and Delay Monitoring System using Oracle Database 21c and PL/SQL, based on a RwandAir case study.
 
-Airline operations involve managing many flights, routes, schedules, and departure times. Without an organized system, monitoring flight delays and maintaining accurate flight records can become difficult.
+The system manages airline and airport information, flight schedules, departure performance, flight statuses, and delay information. It uses relational database design, SQL queries, PL/SQL procedures, functions, packages, triggers, and auditing mechanisms to support flight monitoring and reporting.
 
-4. Project Objectives
+The project uses a simulated academic dataset containing 500 flight records. The dataset is intended for educational purposes and does not represent RwandAir's actual internal operational database.
 
-The main objectives of this project are:
+## 3. Problem Statement
+
+Airline operations involve managing flight schedules, airport information, departure times, and flight performance. Without an organized database system, maintaining accurate flight records, monitoring delays, and generating operational reports can become difficult.
+
+This project addresses these challenges by developing a structured Oracle database system that stores flight information, monitors departure performance, calculates delays, and provides reports to support flight operations monitoring.
+
+## 4. Project Objectives
+
+The main objectives are:
 
 1. To manage airline and airport information.
 2. To store and organize flight schedules.
-3. To monitor delayed, cancelled, and on-time flights.
-4. To record flight delay durations and reasons.
-5. To generate reports about flight operations.
-6. To develop PL/SQL programs that automate flight monitoring.
+3. To monitor flight statuses, including Delayed, En-Route, Landed, and Scheduled.
+4. To record actual departure times and delay durations.
+5. To generate reports about flight operations and delays.
+6. To develop PL/SQL programs that automate database operations.
+7. To implement database security, auditing, and validation mechanisms.
+8. To develop an interactive dashboard connected to the Oracle database.
 
-5. Business process
+## 5. Business Process
 
-The business process involves four main actors:
+The conceptual business process involves four main actors:
 
 1. Passenger
 2. Airline Staff
 3. Manager
 4. Aviation System
 
-The process begins when a passenger receives a flight delay notification. The passenger reviews the available options and submits a preferred choice. Airline staff verify the request and forward exceptional requests to the manager for approval or rejection. The Aviation System monitors flight status, records delays, processes passenger requests and updates flight records.
+The process describes how passengers may receive flight delay information and review available options. Airline staff verify passenger requests and may forward exceptional requests to a manager for approval or rejection. The aviation system represents the monitoring and information-management activities associated with flight schedules and flight statuses.
 
+The BPMN diagram illustrates the proposed business process. Passenger rebooking, refund, and voucher activities are conceptual process activities and are not claimed as implemented database functions.
+
+**Business Process Diagram:**
 
 ![Airline Flight Schedule and Delay Monitoring System BPMN Diagram](docs/business_process/business_process_diagram.svg)
 
 [Business Process Explanation (PDF)](docs/business_process/business_process_explanation.pdf)
-CRUD Activities
 
-The Airline Flight Schedule and Delay Monitoring System performs the following CRUD operations:
+### CRUD Activities
 
-CRUD Operation| Activities in the System
-Create| Add new airline information, airport details, routes, flight schedules, and flight delay records.
-Retrieve| View airline information, airport details, flight schedules, flight statuses, and delay records.
-Update| Modify airline details, airport information, routes, flight schedules, flight statuses, and delay information.
-Delete| Remove incorrect or unnecessary airline, airport, route, flight, and delay records when permitted.
+| Operation | Activities |
+|---|---|
+| Create | Add airline information, airport details, flight records, flight schedules, and flight performance records. |
+| Retrieve | View airline information, airport details, flight schedules, flight statuses, and delay records. |
+| Update | Modify permitted airline, airport, flight schedule, and performance information. |
+| Delete | Remove permitted records when database rules allow the operation. |
 
-These CRUD operations help maintain accurate flight information and support effective monitoring of airline operations.
-Actors and Their Responsibilities
+Database triggers enforce restrictions on specified INSERT, UPDATE, and DELETE operations.
 
-Actor| Responsibilities
-Passenger| Receives flight delay notifications, reviews available options, and submits a preferred choice (rebooking, refund, or voucher).
-Airline Staff| Receives and verifies passenger requests, checks airline policies, and forwards exceptional requests to the manager.
-Manager| Reviews exceptional passenger requests and approves or rejects them.
-Aviation System| Monitors flight statuses, records delays, calculates delay durations, sends notifications, processes passenger requests, and updates flight records.
+### Actors and Responsibilities
 
-6. Data Source
+| Actor | Responsibilities |
+|---|---|
+| Passenger | Receives flight information and reviews available options when delays occur. |
+| Airline Staff | Verifies passenger requests and communicates relevant flight information. |
+| Manager | Reviews exceptional passenger requests and makes approval decisions. |
+| Aviation System | Stores and monitors flight schedules, records flight performance, and supports delay reporting. |
 
-The project will use publicly available flight information
-from the following sources:
+## 6. Data Source and Dataset
 
-1. RwandAir Daily Flight Status:
-   https://www.rwandair.com/rw-en/daily-flight-status
+The project uses a simulated academic dataset prepared for the RwandAir case study.
 
-2. Airportia:
-   https://www.airportia.com/airlines/rwandair/departures/
+**Dataset file:** `RwandAir_Flight_Departure_Dataset_2026.xlsx`
 
-These sources provide flight numbers, routes, scheduled
-times, actual times, and flight statuses.
+**CSV version:** `RwandAir_Flight_Departure_2026_Oracle.csv`
 
-The collected records will be used as sample data for
-the RwandAir case study. They do not represent the
-airline's complete internal operational database.
+**Dataset characteristics:**
 
-Additional supplementary airline performance data may
-be obtained from the U.S. Bureau of Transportation
-Statistics:
-https://www.transtats.bts.gov/ONTIME/
+- Total records: 500
+- Date range: 12–19 November 2026
+- Airline: RwandAir
+- Origin: Kigali International Airport (KGL)
+- Number of distinct destination airports: 25
+- Unique flight numbers: 394
+- Fields include flight date, flight number, origin, destination, airline, scheduled departure, actual departure, flight status, and delay minutes.
 
-The supplementary dataset will be used only if suitable
-data and permitted educational use are confirmed.
+The dataset is simulated for academic demonstration. It is not a direct extract of RwandAir's private operational database.
 
-7. Planned Innovation
+The following public websites were consulted as references for airline and flight information:
 
-Innovation: Automatic Flight Delay Alert and Monitoring Dashboard
+1. [RwandAir Daily Flight Status](https://www.rwandair.com/rw-en/daily-flight-status)
+2. [Airportia – RwandAir Departures](https://www.airportia.com/airlines/rwandair/departures/)
+3. [U.S. Bureau of Transportation Statistics – On-Time Performance](https://www.transtats.bts.gov/ONTIME/)
 
-Tool: Microsoft Power BI
+These websites are reference sources and should not be interpreted as the direct source of the 500 simulated records.
 
-The system will identify delayed, cancelled, and on-time flights, calculate delay durations, and display flight performance statistics through an interactive dashboard. Microsoft Power BI will be used to visualize flight information, monitor delays, and generate useful reports to support flight operations monitoring.
+## 7. Database Design and Implementation
 
-8. Planned Database Tables
+The project uses five main relational database tables:
 
-The project will initially include the following tables:
+| Table | Description |
+|---|---|
+| AIRLINE | Stores airline information. |
+| AIRPORT | Stores airport names and airport codes. |
+| FLIGHT | Stores flight numbers and their airline relationships. |
+| FLIGHT_SCHEDULE | Stores flight dates, scheduled departure times, origin airports, and destination airports. |
+| FLIGHT_PERFORMANCE | Stores actual departure times, flight statuses, and delay durations. |
 
-1. AIRLINES – Stores airline information.
-2. AIRPORTS – Stores airport names and locations.
-3. ROUTES – Stores departure and destination information.
-4. FLIGHTS – Stores flight schedules and statuses.
-5. FLIGHT_DELAYS – Stores flight delay details and reasons.
+### Database Design Features
 
-9. Planned PL/SQL Features
-   
-The project will use the following Oracle PL/SQL features:
+- Primary key and foreign key constraints.
+- Check constraints and referential integrity rules.
+- Database indexes for query performance.
+- Reporting and summary views.
+- Normalized relational database design.
 
-- Procedures – To manage flight information.
-- Functions – To calculate flight delay durations.
-- Cursors – To retrieve and display flight records.
-- Packages – To organize related PL/SQL programs.
-- Triggers – To automatically update flight statuses and record delays.
-- Exception Handling – To handle database errors.
+**Documentation:**
+- ERD: `docs/design/`
+- Data Dictionary: `docs/design/`
+- DDL scripts: `database/ddl/`
+- DML scripts: `database/dml/`
+- Database tests: `database/tests/`
 
-10. Expected Results
-    
-The expected result is a functional Oracle database system that organizes airline flight information, monitors flight delays, and generates useful flight reports. The system will also demonstrate how PL/SQL can automate important database operations.
+## 8. PL/SQL Implementation
 
-11. Project References
+The project uses Oracle PL/SQL to implement database operations and business logic.
 
-- U.S. Bureau of Transportation Statistics: https://www.transtats.bts.gov/ONTIME/
-- Oracle Database Documentation: https://docs.oracle.com/en/database/oracle/oracle-database/21/
+### Main PL/SQL Features
 
+- **Procedures:** Process delayed flights, generate delay reports, and record or update flight performance.
+- **Functions:** Calculate delays, count delayed flights, retrieve flight statuses, and validate flight information.
+- **Package:** `PKG_FLIGHT_MANAGEMENT` organizes related flight management operations.
+- **Cursors:** Retrieve and process flight records.
+- **Bulk Processing:** BULK COLLECT and FORALL support efficient processing of delayed flight records.
+- **Exception Handling:** Handles database errors and invalid operations.
+- **Analytical SQL:** Supports flight performance analysis and delay ranking.
+
+### Main PL/SQL Objects
+
+Examples of implemented objects include:
+
+- `FN_CALCULATE_DELAY`
+- `FN_COUNT_DELAYED_FLIGHTS`
+- `FN_GET_FLIGHT_STATUS`
+- `FN_VALIDATE_FLIGHT_STATUS`
+- `PKG_FLIGHT_MANAGEMENT`
+- `PR_GENERATE_DELAY_REPORT`
+- `PR_PROCESS_DELAYED_FLIGHTS`
+- `PR_RECORD_FLIGHT_PERFORMANCE`
+- `PR_UPDATE_FLIGHT_PERFORMANCE`
+
+## 9. Security, Triggers, and Auditing
+
+Phase VI introduced database security controls, restricted-day rules, and auditing.
+
+### Implemented Security Features
+
+1. **Restricted-Day Validation:** Database operations are restricted on weekdays and configured public holidays. Weekend operations are permitted unless the date is a configured holiday.
+2. **Audit Logging:** Database operations are recorded in the flight audit log.
+3. **Triggers:** Triggers monitor INSERT, UPDATE, and DELETE operations on the FLIGHT, FLIGHT_SCHEDULE, and FLIGHT_PERFORMANCE tables.
+4. **Unauthorized Access Protection:** A separate test user was used to demonstrate that access without the required privileges is denied.
+5. **SQL Injection Protection:** The `FN_SAFE_FLIGHT_LOOKUP` function uses a parameterized lookup to prevent user input from being interpreted as executable SQL.
+
+### Implemented Security Objects
+
+- `FN_CHECK_RESTRICTED_DAY`
+- `FN_SAFE_FLIGHT_LOOKUP`
+- `PR_LOG_FLIGHT_AUDIT`
+- `TRG_FLIGHT_AUDIT`
+- `TRG_FLIGHT_SCHEDULE_AUDIT`
+- `TRG_FLIGHT_PERFORMANCE_AUDIT`
+
+The security rules are enforced inside Oracle. The innovation dashboard connects to the database to read and display information; it does not replace or bypass the database's PL/SQL rules.
+
+## 10. Innovation: Interactive Flight Monitoring Dashboard
+
+**Innovation Tool:** Python Streamlit Dashboard
+
+The project includes an interactive dashboard developed using Python and Streamlit. It connects directly to the Oracle Database 21c project PDB and retrieves flight information from the database.
+
+### Technologies Used
+
+- Python 3.13
+- Streamlit 1.68.0
+- Python Oracle Database Driver (`oracledb`) 26.2.0
+- Pandas
+- Oracle Database 21c
+
+### Dashboard Features
+
+1. Connects to the Oracle PDB using database credentials entered by the user.
+2. Displays the total number of flights.
+3. Displays the number of delayed flights.
+4. Calculates and displays the average delay for delayed flights.
+5. Displays a flight status summary table.
+6. Displays a flight status bar chart.
+7. Displays detailed flight information, including dates, flight numbers, airline, origin, destination, scheduled departure, actual departure, flight status, and delay minutes.
+
+### Database Connection
+
+- Host: `localhost`
+- Port: `1521`
+- Service Name: `B_20251IMA067_NINZIZA_RWA_DB`
+- Database Schema: `RWA_PROJECT`
+
+The database password is entered through the dashboard and is not stored in the source code.
+
+### Dashboard Results
+
+| Flight Status | Number of Flights | Average Delay (Minutes) |
+|---|---:|---:|
+| Delayed | 132 | 89.69 |
+| En-Route | 182 | 2.27 |
+| Landed | 179 | 2.73 |
+| Scheduled | 7 | 0.00 |
+| **Total** | **500** | |
+
+The maximum recorded delay in the dataset is 231 minutes.
+
+### Innovation Files
+
+- Application source code: `innovation/app.py`
+- Innovation instructions: `innovation/README.md`
+- Dashboard screenshot: `innovation/live_dashboard.png`
+- Dependencies: `requirements.txt`
+
+## 11. Project Results
+
+The project successfully demonstrates:
+
+- Creation of an Oracle Pluggable Database for the project.
+- Relational database implementation with five main tables.
+- Loading and processing of 500 simulated flight records.
+- Creation of PL/SQL procedures, functions, and a package.
+- Flight delay analysis and reporting.
+- Database triggers and audit logging.
+- Restricted-day validation and SQL injection protection.
+- An interactive Streamlit dashboard connected to the Oracle PDB.
+
+The initial dataset contains 500 flight schedules and 500 flight performance records, with 25 airports and 394 unique flight numbers.
+
+## 12. Challenges and Future Improvements
+
+### Challenges
+
+- Configuring and connecting to the correct Oracle Pluggable Database.
+- Managing database users, privileges, and connection settings.
+- Designing relational tables and maintaining referential integrity.
+- Implementing and testing PL/SQL procedures, functions, and triggers.
+- Configuring the Python environment and connecting Streamlit to Oracle.
+- Testing database security and auditing mechanisms.
+
+### Future Improvements
+
+- Add date and airport filters to the dashboard.
+- Add route-based flight performance analysis.
+- Introduce automated delay notifications.
+- Add more historical flight records for trend analysis.
+- Improve dashboard reporting and visualization.
+- Extend the system with additional operational features.
+
+## 13. Project References
+
+- Oracle Corporation. [Oracle Database 21c Documentation](https://docs.oracle.com/en/database/oracle/oracle-database/21/).
+- RwandAir. [Daily Flight Status](https://www.rwandair.com/rw-en/daily-flight-status).
+- Airportia. [RwandAir Departures](https://www.airportia.com/airlines/rwandair/departures/).
+- U.S. Bureau of Transportation Statistics. [On-Time Performance Data](https://www.transtats.bts.gov/ONTIME/).
+- Streamlit. [Streamlit Documentation](https://docs.streamlit.io/).
+- Oracle. [python-oracledb Documentation](https://python-oracledb.readthedocs.io/).
+
+## 14. Phase VII: Documentation, Innovation, and Final Presentation
+
+Phase VII focuses on completing project documentation, demonstrating the innovation dashboard, preparing the data pipeline diagram, and presenting the final system.
+
+### Phase VII Deliverables
+
+- Main project documentation: `README.md`
+- Innovation application and documentation: `innovation/`
+- Innovation screenshot: `innovation/live_dashboard.png`
+- Python dependencies: `requirements.txt`
+- Data pipeline diagram: `docs/pipeline/data_pipeline.png`
+- Final presentation: `docs/presentation/`
+
+The data pipeline diagram and final presentation will document the complete process from the simulated dataset through database implementation, PL/SQL business logic, security, innovation, and final results.
 
 ---
 
-12. Phase IV: Database Implementation
-
-Phase IV implemented the normalized Oracle database for the RwandAir Flight Schedule and Delay Monitoring System.
-
-Main database tables:
-1. AIRLINE – Stores airline information.
-2. AIRPORT – Stores airport information.
-3. FLIGHT – Stores flight numbers and airline relationships.
-4. FLIGHT_SCHEDULE – Stores flight dates, routes, and scheduled departure times.
-5. FLIGHT_PERFORMANCE – Stores actual departure times, flight statuses, and delay minutes.
-
-Data loading:
-- 500 staging records were imported.
-- 25 airports were loaded.
-- 394 unique flights were loaded.
-- 500 flight schedules were created.
-- 500 flight performance records were created.
-
-Database objects:
-- Primary key and foreign key constraints.
-- Check constraints and delete rules.
-- Database indexes.
-- Reporting and summary views.
-
-Testing and documentation:
-- SQL scripts are available in database/ddl, database/dml, and database/tests.
-- The data dictionary is available in docs/design.
-- The ERD is available in docs/design.
-- Constraint testing results are documented in docs/tests/constraint_testing.md.
-Additional research references will be documented in "docs/research/research_log.md".
+**GitHub Repository:**  
+https://github.com/NINZIZAJenny04/Ninziza_20251IMA067_Flight-Monitor

@@ -54,8 +54,6 @@ The BPMN diagram illustrates the proposed business process. Passenger rebooking,
 
 ## Phase I – Business Process Modeling
 
-## Phase I – Business Process Modeling
-
 **Business Process Diagram:**
 
 [View Business Process Diagram (PDF)](PHASE%20I/docs/business_process/business_process_diagram.svg%281%29.pdf)

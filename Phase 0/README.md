@@ -5,7 +5,7 @@ This folder contains the research, data source information, project proposal, an
 ## Contents
 
 1. **Research**
-   - `docs/research/research_log.md` – Research sources, key findings, and identified gaps.
+   - `docs/research/research_log.md` – Research sources, key findings, and identified research gaps.
 
 2. **Project Proposal**
    - `docs/proposal/Project_proposal.docx` – Initial project proposal.
@@ -14,13 +14,30 @@ This folder contains the research, data source information, project proposal, an
    - `presentation/flight_monitor_presentation.pptx` – Project presentation.
 
 4. **Dataset**
-   - Academic flight dataset and related documentation.
+   - Flight records collected from RwandAir and Airportia.
+   - Dataset documentation and information about the data sources.
 
 5. **Project Planning**
-   - Initial system objectives, proposed database design, and innovation plans.
+   - Initial system objectives.
+   - Proposed database design.
+   - Planned PL/SQL features and innovation.
 
 ## Project Overview
 
-The project demonstrates how Oracle Database 21c and PL/SQL can be used to manage airline flight information, monitor departure delays, generate performance reports, and support interactive flight monitoring through a Python Streamlit dashboard.
+The project demonstrates how Oracle Database 21c and PL/SQL can be used to manage airline flight information, monitor departure delays, calculate delay durations, generate flight performance reports, and support interactive flight monitoring.
 
-**Note:** The 500 flight records used in the project were simulated for academic purposes.
+A Python Streamlit dashboard is connected to the Oracle database to provide an interactive interface for viewing flight information and analyzing departure performance.
+
+## Dataset Information
+
+The project uses 500 flight records collected using flight information from RwandAir and Airportia.
+
+The dataset covers:
+- Flight dates.
+- Flight numbers.
+- Origin and destination airports.
+- Scheduled and actual departure times.
+- Flight statuses.
+- Departure delay durations.
+
+The collected data is used for database development, PL/SQL implementation, flight delay analysis, and dashboard reporting.

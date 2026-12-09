@@ -52,12 +52,15 @@ The process describes how passengers may receive flight delay information and re
 
 The BPMN diagram illustrates the proposed business process. Passenger rebooking, refund, and voucher activities are conceptual process activities and are not claimed as implemented database functions.
 
+## Phase I – Business Process Modeling
+
 **Business Process Diagram:**
 
-![Airline Flight Schedule and Delay Monitoring System BPMN Diagram](docs/business_process/business_process_diagram.svg)
+[View Business Process Diagram (PDF)](PHASE%20I/docs/business_process/business_process_diagram.pdf)
 
-[Business Process Explanation (PDF)](docs/business_process/business_process_explanation.pdf)
+**Business Process Explanation:**
 
+[View Business Process Explanation (PDF)](PHASE%20I/docs/business_process/business_process_explanation.pdf)
 ### CRUD Activities
 
 | Operation | Activities |

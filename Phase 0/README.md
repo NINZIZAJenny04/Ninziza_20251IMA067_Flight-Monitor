@@ -41,3 +41,10 @@ The dataset covers:
 - Departure delay durations.
 
 The collected data is used for database development, PL/SQL implementation, flight delay analysis, and dashboard reporting.
+
+### Flight Dataset
+- **File:** `data/RwandAir_Flight_Departure_Dataset_2026.xlsx`
+- **Records:** 500 flight records.
+- **Sources:** RwandAir Daily Flight Status and Airportia.
+- **Coverage:** 12–19 November 2026.
+- **Description:** Contains flight dates, flight numbers, origins, destinations, scheduled and actual departure times, flight statuses, and delay durations.

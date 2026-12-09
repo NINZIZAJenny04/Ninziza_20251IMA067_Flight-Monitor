@@ -25,6 +25,7 @@ The dashboard currently provides:
 - Average delay duration.
 - Flight-status summary table.
 - Interactive bar chart showing flight counts by status.
+- Flight details table showing individual flight information, including flight date, origin, destination, scheduled departure, actual departure and delay duration.
 
 ## 4. Database Connection
 

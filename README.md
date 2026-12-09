@@ -60,7 +60,7 @@ The BPMN diagram illustrates the proposed business process. Passenger rebooking,
 
 **Business Process Explanation:**
 
-[View Business Process Explanation (PDF)](https://github.com/NINZIZAJenny04/Ninziza_20251IMA067_Flight-Monitor/blob/main/Phase%201/docs/business_process/business_process_explanation.docx.pdf)
+[View Business Process Explanation (PDF)](https://github.com/NINZIZAJenny04/Ninziza_20251IMA067_Flight-Monitor/blob/main/Phase%201/docs/business_process/Business_process_explanation.docx.pdf)
 ### CRUD Activities
 
 | Operation | Activities |

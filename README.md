@@ -113,15 +113,29 @@ The CSV version is used for database data preparation and loading. Data cleaning
 
 ## 7. Database Design and Implementation
 
-The project uses five main relational database tables:
+The project uses a normalized relational database implemented in Oracle Database 21c. It consists of five main tables:
 
 | Table | Description |
 |---|---|
 | AIRLINE | Stores airline information. |
 | AIRPORT | Stores airport names and airport codes. |
 | FLIGHT | Stores flight numbers and their airline relationships. |
-| FLIGHT_SCHEDULE | Stores flight dates, scheduled departure times, origin airports, and destination airports. |
-| FLIGHT_PERFORMANCE | Stores actual departure times, flight statuses, and delay durations. |
+| FLIGHT_SCHEDULE | Stores flight dates, scheduled departure times, origin airports and destination airports. |
+| FLIGHT_PERFORMANCE | Stores actual departure times, flight statuses and delay durations. |
+
+### Entity Relationship Diagram (ERD)
+
+The ERD illustrates the database entities, attributes, primary keys, foreign keys and relationships.
+
+- [View ERD Image (PNG)](Phase%202/docs/design/RwandAir_Flight_ERD.drawio%20%281%29.png)
+- [View Editable ERD (draw.io)](Phase%202/docs/design/RwandAir_Flight_ERD.drawio)
+
+### Data Dictionary
+
+The data dictionary describes the database tables, columns, data types, keys and constraints.
+
+- [View Phase II Data Dictionary](Phase%202/docs/design/data_dictionary.md)
+- [View Normalization Documentation](Phase%202/docs/design/normalization.md)
 
 ### Database Design Features
 
@@ -131,13 +145,12 @@ The project uses five main relational database tables:
 - Reporting and summary views.
 - Normalized relational database design.
 
-**Documentation:**
-- ERD: `docs/design/`
-- Data Dictionary: `docs/design/`
+### Database Implementation Files
+
 - DDL scripts: `database/ddl/`
 - DML scripts: `database/dml/`
 - Database tests: `database/tests/`
-
+- Database design documentation: `Phase 2/docs/design/`
 ## 8. PL/SQL Implementation
 
 The project uses Oracle PL/SQL to implement database operations and business logic.

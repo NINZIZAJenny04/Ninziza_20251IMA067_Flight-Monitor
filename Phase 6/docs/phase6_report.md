@@ -23,7 +23,16 @@ Test date	Day or condition	Expected result
 06-Dec-2026	Sunday	ALLOWED
 02-Jan-2027	Stored holiday	DENIED
 The tests confirmed that the function correctly identifies restricted and permitted dates.
-3. Database Triggers
+**Upcoming Holiday and Month/Year Boundary Handling**
+
+The `FN_CHECK_RESTRICTED_DAY` function checks the holiday table for a record matching the date supplied to the function. It uses `TRUNC()` to compare dates without considering the time portion.
+
+The function does not assume that holidays belong to the current month or year. It compares the complete date, including the year, so holidays at the end of December and the beginning of January can be checked correctly.
+
+For example, a holiday stored as 01-JAN-2027 will be recognized when the function checks 01-JAN-2027, but it will not incorrectly match 01-JAN-2026.
+
+The function returns `DENIED` for weekdays and public holidays, while non-holiday weekends return `ALLOWED`.
+4. Database Triggers
 Triggers were implemented to enforce the restricted-day rules automatically whenever database operations are attempted.
 The following triggers were created:
 TRG_FLIGHT_SCHEDULE_AUDIT
@@ -33,7 +42,7 @@ A simple trigger that prevents restricted-day operations on the FLIGHT table.
 TRG_FLIGHT_PERFORMANCE_AUDIT
 A simple trigger that prevents restricted-day operations on the FLIGHT_PERFORMANCE table.
 The triggers return clear error messages when an operation is denied. The tests confirmed that restricted operations are blocked.
-4. Audit Logging
+5. Audit Logging
 A table named FLIGHT_AUDIT_LOG was created to record database activity.
 The audit table stores:
 •	Audit ID
@@ -46,7 +55,7 @@ The audit table stores:
 The procedure PR_LOG_FLIGHT_AUDIT was created to record both successful and denied attempts.
 The audit mechanism was tested using restricted-day operations and an allowed weekend operation. The audit records confirmed that both ALLOWED and DENIED results could be recorded.
 An autonomous transaction was used in the logging procedure so that denied attempts could remain recorded even when the attempted database operation was rolled back.
-5. Database Security
+6. Database Security
 Two security tests were performed.
 5.1 Unauthorized Access Test
 A separate database user named RWA_TEST_USER was created with limited privileges.
@@ -61,7 +70,7 @@ Two tests were performed:
 •	A normal lookup using the flight number WB100 returned one matching record.
 •	An SQL injection test using an attempted condition that could make a query return all records returned zero matches.
 The tests demonstrated that the lookup function treated the supplied value as data rather than executable SQL.
-6. SQL Trace and TKPROF Performance Analysis
+7. SQL Trace and TKPROF Performance Analysis
 SQL Trace was enabled to collect information about two database transactions. The resulting trace files were processed using TKPROF to produce readable performance reports.
 6.1 Transaction 1
 The first transaction counted flights grouped by flight status.
@@ -98,7 +107,7 @@ Both transactions completed without physical disk reads.
 Transaction 1 recorded 24 consistent reads and 0.02 seconds elapsed time. Transaction 2 recorded 12 consistent reads and 0.01 seconds elapsed time. The Transaction 2 execution plan also showed the use of the IDX_SCHEDULE_ORIGIN index.
 The statistics were collected over different numbers of executions: Transaction 1 was recorded four times, while Transaction 2 was recorded twelve times. Therefore, these results are observations from the trace sessions and are not a controlled comparison of single executions.
 The TKPROF reports are stored in the project's trace folder.
-7. Testing and Results
+8. Testing and Results
 The following tests were completed during Phase VI:
 Test	Result
 Restricted weekday operation	Denied
@@ -114,10 +123,10 @@ Normal flight-number lookup	Successful
 SQL injection attempt	No matching records returned
 SQL Trace and TKPROF	Completed for two transactions
 Screenshots of important tests and results are stored in the project's screenshots folder.
-8. Challenges Encountered
+9. Challenges Encountered
 During implementation, several challenges were encountered, including database privilege errors, trigger testing, SQL Trace configuration, and locating the correct Oracle trace files.
 These challenges were addressed by checking database connections and privileges, correcting trigger scripts, enabling SQL Trace in the project schema, and using TKPROF to format the trace files.
-9. Conclusion
+10. Conclusion
 Phase VI successfully implemented advanced programming and auditing features for the RwandAir Flight Schedule and Delay Monitoring System.
 The project now includes holiday-based restrictions, database triggers, audit logging, unauthorized-access protection, SQL injection protection, and SQL performance tracing.
 The tests demonstrated that restricted operations were blocked, permitted operations were allowed, audit records were maintained, and SQL performance information could be collected and analyzed using TKPROF.

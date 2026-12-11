@@ -1,154 +1,89 @@
--- Student Name: Ninziza Jenny Deborah
--- Student ID: 20251IMA067
--- Group: B
--- Project: RwandAir Flight Schedule and Delay Monitoring System
--- Phase 5: Standalone Procedures and Functions Testing
+# Phase V – PL/SQL Testing Results Report
 
-SET SERVEROUTPUT ON;
+## Project Information
 
--- ==========================================
--- PART 1: FUNCTION TESTS
--- ==========================================
+- **Student Name:** Ninziza Jenny Deborah
+- **Student ID:** 20251IMA067
+- **Group:** B
+- **Course:** INSY 8311 – Database Development with PL/SQL
+- **Project:** RwandAir Flight Schedule and Delay Monitoring System
+- **Academic Year:** 2026–2027
 
--- TEST 1: Calculate a 30-minute delay
-SELECT FN_CALCULATE_DELAY(
-    TO_TIMESTAMP('04-DEC-2026 10:00', 'DD-MON-YYYY HH24:MI'),
-    TO_TIMESTAMP('04-DEC-2026 10:30', 'DD-MON-YYYY HH24:MI')
-) AS DELAY_MINUTES
-FROM DUAL;
+## 1. Introduction
 
--- TEST 2: Count delayed flights with a 30-minute threshold
-SELECT FN_COUNT_DELAYED_FLIGHTS(30)
-FROM DUAL;
+This report documents the testing performed on the PL/SQL procedures, functions and package developed for the RwandAir Flight Schedule and Delay Monitoring System.
 
--- TEST 3: Count delayed flights with a zero-minute threshold
-SELECT FN_COUNT_DELAYED_FLIGHTS(0)
-FROM DUAL;
+The tests cover normal inputs, invalid inputs, delay calculations, flight-status validation, reporting and bulk processing.
 
--- TEST 4: Retrieve flight status for schedule 213
-SELECT FN_GET_FLIGHT_STATUS(213)
-FROM DUAL;
+## 2. Function Testing
 
--- TEST 5: Validate a correct flight status
-SELECT FN_VALIDATE_FLIGHT_STATUS('Delayed')
-FROM DUAL;
+| Test | Description | Expected result | Recorded status |
+|---|---|---|---|
+| 1 | Calculate a 30-minute delay | 30 minutes | Executed in test script |
+| 2 | Count delayed flights using a 30-minute threshold | Correct delayed-flight count | Executed in test script |
+| 3 | Count delayed flights using a zero-minute threshold | Correct delayed-flight count | Executed in test script |
+| 4 | Retrieve flight status for schedule 213 | Existing flight status | Executed in test script |
+| 5 | Validate 'Delayed' status | Valid status | Executed in test script |
+| 6 | Validate an invalid status | Appropriate error message | Executed in test script |
+| 7 | Retrieve status using an invalid schedule ID | Appropriate error message | Executed in test script |
 
--- TEST 6: Test invalid flight status
-BEGIN
-    DBMS_OUTPUT.PUT_LINE(FN_VALIDATE_FLIGHT_STATUS('InvalidStatus'));
-EXCEPTION
-    WHEN OTHERS THEN
-        DBMS_OUTPUT.PUT_LINE('Expected error: ' || SQLERRM);
-END;
-/
+## 3. Procedure Testing
 
--- TEST 7: Test invalid schedule ID
-BEGIN
-    DBMS_OUTPUT.PUT_LINE(FN_GET_FLIGHT_STATUS(-1));
-EXCEPTION
-    WHEN OTHERS THEN
-        DBMS_OUTPUT.PUT_LINE('Expected error: ' || SQLERRM);
-END;
-/
+| Test | Description | Expected result | Recorded status |
+|---|---|---|---|
+| 8 | Generate delay report with a 30-minute threshold | Total, average and maximum delay values | Executed in test script |
+| 9 | Record performance using an invalid schedule ID | Error message | Executed in test script |
+| 10 | Record performance using an invalid status | Error message | Executed in test script |
+| 11 | Update performance using an invalid schedule ID | Error message | Executed in test script |
+| 12 | Update performance using an invalid status | Error message | Executed in test script |
+| 13 | Process delayed flight records | Successful processing of delayed records | Execution pending successful permitted-day test |
 
--- ==========================================
--- PART 2: PROCEDURE TESTS
--- ==========================================
+## 4. Package Testing
 
--- TEST 8: Generate a delay report
-DECLARE
-    V_TOTAL NUMBER;
-    V_AVERAGE NUMBER;
-    V_MAXIMUM NUMBER;
-    V_MESSAGE VARCHAR2(200);
-BEGIN
-    PR_GENERATE_DELAY_REPORT(
-        P_MIN_DELAY     => 30,
-        P_TOTAL_DELAYED => V_TOTAL,
-        P_AVERAGE_DELAY => V_AVERAGE,
-        P_MAXIMUM_DELAY => V_MAXIMUM,
-        P_MESSAGE       => V_MESSAGE
-    );
+The package `PKG_FLIGHT_MANAGEMENT` was tested for:
 
-    DBMS_OUTPUT.PUT_LINE('Total delayed flights: ' || V_TOTAL);
-    DBMS_OUTPUT.PUT_LINE('Average delay: ' || V_AVERAGE);
-    DBMS_OUTPUT.PUT_LINE('Maximum delay: ' || V_MAXIMUM);
-    DBMS_OUTPUT.PUT_LINE('Message: ' || V_MESSAGE);
-END;
-/
+- Flight-status validation.
+- Flight-status retrieval.
+- Delayed-flight counting.
+- Delay calculation.
+- Delay report generation.
+- Invalid flight status handling.
+- Invalid schedule ID handling.
+- Invalid performance-recording and updating inputs.
 
--- TEST 9: Record performance with an invalid schedule ID
-DECLARE
-    V_ID NUMBER;
-    V_MESSAGE VARCHAR2(200);
-BEGIN
-    PR_RECORD_FLIGHT_PERFORMANCE(
-        P_SCHEDULE_ID      => -1,
-        P_ACTUAL_DEPARTURE => SYSTIMESTAMP,
-        P_FLIGHT_STATUS    => 'Delayed',
-        P_PERFORMANCE_ID   => V_ID,
-        P_MESSAGE          => V_MESSAGE
-    );
-EXCEPTION
-    WHEN OTHERS THEN
-        DBMS_OUTPUT.PUT_LINE('Expected error: ' || SQLERRM);
-END;
-/
+Both valid and invalid function inputs are included in the package test script. Successful recording and updating tests still require additional verification.
 
--- TEST 10: Record performance with an invalid flight status
-DECLARE
-    V_ID NUMBER;
-    V_MESSAGE VARCHAR2(200);
-BEGIN
-    PR_RECORD_FLIGHT_PERFORMANCE(
-        P_SCHEDULE_ID      => 213,
-        P_ACTUAL_DEPARTURE => SYSTIMESTAMP,
-        P_FLIGHT_STATUS    => 'InvalidStatus',
-        P_PERFORMANCE_ID   => V_ID,
-        P_MESSAGE          => V_MESSAGE
-    );
-EXCEPTION
-    WHEN OTHERS THEN
-        DBMS_OUTPUT.PUT_LINE('Expected error: ' || SQLERRM);
-END;
-/
+## 5. Bulk Processing Verification
 
--- TEST 11: Update performance with an invalid schedule ID
-DECLARE
-    V_MESSAGE VARCHAR2(200);
-BEGIN
-    PR_UPDATE_FLIGHT_PERFORMANCE(
-        P_SCHEDULE_ID      => -1,
-        P_ACTUAL_DEPARTURE => SYSTIMESTAMP,
-        P_FLIGHT_STATUS    => 'Delayed',
-        P_MESSAGE          => V_MESSAGE
-    );
-EXCEPTION
-    WHEN OTHERS THEN
-        DBMS_OUTPUT.PUT_LINE('Expected error: ' || SQLERRM);
-END;
-/
+The improved `PR_PROCESS_DELAYED_FLIGHTS` procedure was compiled successfully.
 
--- TEST 12: Update performance with an invalid flight status
-DECLARE
-    V_MESSAGE VARCHAR2(200);
-BEGIN
-    PR_UPDATE_FLIGHT_PERFORMANCE(
-        P_SCHEDULE_ID      => 213,
-        P_ACTUAL_DEPARTURE => SYSTIMESTAMP,
-        P_FLIGHT_STATUS    => 'InvalidStatus',
-        P_MESSAGE          => V_MESSAGE
-    );
-EXCEPTION
-    WHEN OTHERS THEN
-        DBMS_OUTPUT.PUT_LINE('Expected error: ' || SQLERRM);
-END;
-/
+Additional read-only verification confirmed:
 
--- TEST 13: Process delayed flight records
-BEGIN
-    PR_PROCESS_DELAYED_FLIGHTS;
-END;
-/
+- Nine overnight flight records were checked.
+- All nine delay calculations were correct.
+- All 132 delayed flight records were checked.
+- Zero incorrect delay calculations were found.
 
--- End of standalone testing script
+The successful execution test remains pending because the project's security trigger restricts weekday and public-holiday modifications.
+
+See `additional_verification_report.md` for the detailed verification evidence.
+
+## 6. Transaction Control Testing
+
+The transaction-control script demonstrates:
+
+- Creating a SAVEPOINT.
+- Performing a temporary update.
+- Using ROLLBACK TO to restore the original value.
+
+The full ROLLBACK and COMMIT behaviours require additional execution evidence.
+
+## 7. Conclusion
+
+The Phase V testing scripts cover the main functions, procedures, package operations, invalid inputs and analytical processing.
+
+The improved bulk-processing procedure compiled successfully, and its delay calculations were independently verified against all 132 delayed flight records.
+
+Remaining work includes successful valid-input tests for performance recording and updating, successful permitted-day execution of the bulk-processing procedure, and additional transaction-control evidence.
+
+This report distinguishes completed verification from tests that are still pending.

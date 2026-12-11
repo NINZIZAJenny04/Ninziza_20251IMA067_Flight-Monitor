@@ -85,31 +85,31 @@ Database triggers enforce restrictions on specified INSERT, UPDATE, and DELETE o
 
 ## 6. Data Source and Dataset
 
-The project uses a simulated academic dataset prepared for the RwandAir case study.
+The project uses a simulated academic dataset prepared for the RwandAir Flight Schedule and Delay Monitoring System.
 
-**Dataset file:** `RwandAir_Flight_Departure_Dataset_2026.xlsx`
+**Dataset files:**
+- Excel: `RwandAir_Flight_Departure_Dataset_2026.xlsx`
+- CSV: `RwandAir_Flight_Departure_2026_Oracle.csv`
 
-**CSV version:** `RwandAir_Flight_Departure_2026_Oracle.csv`
+**Dataset documentation:** [View Dataset Card](data/dataset_card.md)
 
 **Dataset characteristics:**
-
 - Total records: 500
+- Number of fields: 9
+- File size (Excel): 35.4 KB
 - Date range: 12–19 November 2026
 - Airline: RwandAir
 - Origin: Kigali International Airport (KGL)
-- Number of distinct destination airports: 25
+- Distinct destination airports: 25
 - Unique flight numbers: 394
-- Fields include flight date, flight number, origin, destination, airline, scheduled departure, actual departure, flight status, and delay minutes.
 
-The dataset is simulated for academic demonstration. It is not a direct extract of RwandAir's private operational database.
+**Data source and licence:**
 
-The following public websites were consulted as references for airline and flight information:
+The dataset is simulated academic data prepared for educational use. RwandAir Daily Flight Status and Airportia were consulted as reference sources, but the 500 records are not claimed to be direct extracts from those websites or RwandAir's private operational database. No third-party dataset licence is claimed.
 
-1. [RwandAir Daily Flight Status](https://www.rwandair.com/rw-en/daily-flight-status)
-2. [Airportia – RwandAir Departures](https://www.airportia.com/airlines/rwandair/departures/)
-3. [U.S. Bureau of Transportation Statistics – On-Time Performance](https://www.transtats.bts.gov/ONTIME/)
+**Raw dataset location:** `Phase 2/data/raw/`
 
-These websites are reference sources and should not be interpreted as the direct source of the 500 simulated records.
+The CSV version is used for database data preparation and loading. Data cleaning and transformation are documented in Phase IV.
 
 ## 7. Database Design and Implementation
 

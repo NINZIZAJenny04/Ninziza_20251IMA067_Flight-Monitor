@@ -1,37 +1,92 @@
-# Phase 7 – Innovation
+# RwandAir Flight Monitoring Dashboard
 
 ## 1. Innovation Overview
-The project includes an interactive Streamlit dashboard connected to the Oracle database. It helps users monitor RwandAir flight schedules, statuses, and delays.
 
-## 2. Technology Used
-- Python
-- Streamlit
-- Oracle Database 21c
-- Python Oracle Database Driver (`oracledb`)
+The project uses a Python Streamlit dashboard connected directly to an Oracle Database 21c project PDB.
 
-## 3. Main Features
-- View flight information.
-- Filter flights by date and origin.
-- Monitor flight statuses and delays.
-- Display flight information through an interactive dashboard.
+The dashboard provides an interactive view of flight schedules, flight performance and delays using data stored in the project's Oracle database.
+
+## 2. Tools and Technologies
+
+- **Database:** Oracle Database 21c
+- **Database connection:** Python `oracledb` driver
+- **Dashboard framework:** Streamlit 1.68.0
+- **Programming language:** Python 3.13
+- **Database schema:** RWA_PROJECT
+- **PDB:** B_20251IMA067_NINZIZA_RWA_DB
+
+## 3. Dashboard Features
+
+The dashboard currently provides:
+
+- Oracle database connection through a password input.
+- Total flight count.
+- Number of delayed flights.
+- Average delay duration.
+- Flight-status summary table.
+- Interactive bar chart showing flight counts by status.
 
 ## 4. Database Connection
-The dashboard is designed to connect to the `B_20251IMA067_NINZIZA_RWA_DB` pluggable database using the `RWA_PROJECT` schema.
 
-Database business rules and security controls remain implemented in Oracle PL/SQL.
+The dashboard connects to the Oracle database using:
 
-## 5. How to Run
-1. Install the dependencies listed in the project's `requirements.txt`.
-2. Configure the Oracle database connection.
-3. Open a terminal in the project directory.
-4. Run the Streamlit application using:
+- Host: localhost
+- Port: 1521
+- Service name: B_20251IMA067_NINZIZA_RWA_DB
+- Database username: RWA_PROJECT
 
-```bash
-streamlit run innovation/app.py
+The database password is entered by the user when connecting. It is not stored in the Python source code.
+
+## 5. How to Run the Dashboard
+
+1. Start the Oracle Database listener.
+2. Ensure the project PDB is open.
+3. Open the `RwandAir_Flight_Dashboard` folder.
+4. Open Command Prompt inside the folder.
+5. Run:
+
+```cmd
+"C:\Users\Familly\AppData\Local\Programs\Python\Python313\python.exe" -m streamlit run app.py
 ```
 
-## 6. Screenshots
-The dashboard screenshot is stored in the project's innovation folder as `live_dashboard.png`.
+6. Open the dashboard in the browser.
+7. Enter the RWA_PROJECT database password.
+8. Click **Connect to Oracle**.
+
+## 6. Dashboard Results
+
+The dashboard retrieves flight information directly from the Oracle database.
+
+The verified results include:
+
+| Flight Status | Total Flights |
+|---|---:|
+| Delayed | 132 |
+| En-Route | 182 |
+| Landed | 179 |
+| Scheduled | 7 |
+| **Total** | **500** |
+
+Average delay for delayed flights: 89.69 minutes.
+
+Maximum recorded delay: 231 minutes.
 
 ## 7. Security
-The application is designed to work with Oracle database controls. It does not replace or bypass PL/SQL procedures, triggers, or database security rules.
+
+The dashboard does not contain a hardcoded database password. It connects using the RWA_PROJECT database account and reads information from the database.
+
+Business rules, database restrictions, triggers and auditing remain implemented in Oracle PL/SQL.
+
+## 8. Evidence
+
+The screenshot of the running dashboard is saved in:
+
+`innovation/live_dashboard.png`
+
+## 9. Future Improvements
+
+- Add flight-date filters.
+- Add route-based analysis.
+- Add airline performance comparisons.
+- Add more detailed delay reports.
+- Add automated flight-delay notifications.

@@ -130,7 +130,13 @@ Both transactions completed without physical disk reads.
 Transaction 1 recorded 24 consistent reads and 0.02 seconds elapsed time. Transaction 2 recorded 12 consistent reads and 0.01 seconds elapsed time. The Transaction 2 execution plan also showed the use of the IDX_SCHEDULE_ORIGIN index.
 The statistics were collected over different numbers of executions: Transaction 1 was recorded four times, while Transaction 2 was recorded twelve times. Therefore, these results are observations from the trace sessions and are not a controlled comparison of single executions.
 The TKPROF reports are stored in the project's trace folder.
-9. Testing and Results
+
+Working on this phase improved my understanding of advanced PL/SQL programming, database security, triggers, and audit logging. I learned how to use simple and compound triggers to control database operations and how autonomous transactions help preserve audit records even when an operation is denied.
+
+I also gained practical experience using SQL Trace and TKPROF to examine database performance and identify index usage. Although I encountered challenges with database privileges, trigger execution, and trace file configuration, solving these issues improved my troubleshooting skills.
+
+Overall, this phase helped me understand the importance of database security, accountability, and performance monitoring in a real-world airline management system.
+10. Testing and Results
 The following tests were completed during Phase VI:
 Test	Result
 Restricted weekday operation	Denied
@@ -146,10 +152,10 @@ Normal flight-number lookup	Successful
 SQL injection attempt	No matching records returned
 SQL Trace and TKPROF	Completed for two transactions
 Screenshots of important tests and results are stored in the project's screenshots folder.
-10. Challenges Encountered
+11. Challenges Encountered
 During implementation, several challenges were encountered, including database privilege errors, trigger testing, SQL Trace configuration, and locating the correct Oracle trace files.
 These challenges were addressed by checking database connections and privileges, correcting trigger scripts, enabling SQL Trace in the project schema, and using TKPROF to format the trace files.
-11. Conclusion
+12. Conclusion
 Phase VI successfully implemented advanced programming and auditing features for the RwandAir Flight Schedule and Delay Monitoring System.
 The project now includes holiday-based restrictions, database triggers, audit logging, unauthorized-access protection, SQL injection protection, and SQL performance tracing.
 The tests demonstrated that restricted operations were blocked, permitted operations were allowed, audit records were maintained, and SQL performance information could be collected and analyzed using TKPROF.

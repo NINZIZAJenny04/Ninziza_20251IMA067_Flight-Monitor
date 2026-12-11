@@ -78,8 +78,7 @@ The audit table stores:
 The procedure PR_LOG_FLIGHT_AUDIT was created to record both successful and denied attempts.
 The audit mechanism was tested using restricted-day operations and an allowed weekend operation. The audit records confirmed that both ALLOWED and DENIED results could be recorded.
 An autonomous transaction was used in the logging procedure so that denied attempts could remain recorded even when the attempted database operation was rolled back.
-7. Database Security
-Two security tests were performed.
+
 5.1 Unauthorized Access Test
 A separate database user named RWA_TEST_USER was created with limited privileges.
 The user was granted permission to connect to the database but was not granted permission to read the FLIGHT table in the RWA_PROJECT schema.
@@ -87,6 +86,7 @@ When the user attempted to execute:
 SELECT * FROM RWA_PROJECT.FLIGHT;
 Oracle returned an ORA-00942 error because the user did not have access to the table.
 This test demonstrated that database access privileges were being enforced.
+The USER_TAB_PRIVS_MADE data dictionary view returned no rows for RWA_TEST_USER, confirming that RWA_PROJECT had not granted this user any direct table privileges. The unauthorized-access test also returned ORA-00942 when the user attempted to query RWA_PROJECT.FLIGHT.
 5.2 SQL Injection Protection
 A function named FN_SAFE_FLIGHT_LOOKUP was created to perform a parameterized flight-number lookup.
 Two tests were performed:

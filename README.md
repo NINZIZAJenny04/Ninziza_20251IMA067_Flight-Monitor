@@ -696,24 +696,18 @@ The following references were consulted during project development and documenta
 
 6. Oracle. (n.d.). *python-oracledb documentation*. https://python-oracledb.readthedocs.io/
 
-## 14. Project Folder Structure
+14.## Project Folder Structure
 
-The repository is organized into phase folders and supporting project directories.
-
-| Folder or File | Description |
+| Folder/File | Description |
 |---|---|
-| `Phase 0/` | Initial project preparation and planning deliverables. |
-| `Phase 1/` | Business process modeling and documentation. |
-| `Phase 2/` | Dataset preparation, database design, ERD, data dictionary, and normalization. |
-| `Phase 3/` | Oracle PDB, user, tablespace, and database setup. |
-| `Phase 4/` | Database tables, data loading, indexes, views, and database tests. |
-| `Phase 5/` | PL/SQL functions, packages, procedures, analytical scripts, and tests. |
-| `Phase 6/` | Security, auditing, triggers, performance monitoring, and supporting documentation. |
-| `innovation/` | Streamlit application and innovation documentation. |
-| `data/` | Dataset documentation and supporting data files. |
-| `docs/` | Project documentation, pipeline diagram, and presentation deliverables. |
+| `Phase 1/` | Project initiation and business process modeling. |
+| `Phase 2/` | Data collection, database design, ERD, and data dictionary. |
+| `Phase 3/` | Oracle PDB setup, users, tablespaces, and archive log configuration. |
+| `Phase 4/` | Database tables, data loading, constraints, indexes, views, and tests. |
+| `Phase 5/` | PL/SQL functions, procedures, packages, analytics, and tests. |
+| `Phase 6/` | Security rules, triggers, auditing, SQL injection prevention, and performance monitoring. |
+| `Phase 7/` | Innovation dashboard, documentation, screenshots, data pipeline diagram, presentation, and `requirements.txt`. |
 | `README.md` | Main project documentation. |
-| `requirements.txt` | Python application dependencies. |
 
 ## 15. Final Project Documentation and Presentation
 
@@ -755,8 +749,7 @@ The presentation is organized into ten slides:
 
 The required presentation location is:
 
-`docs/presentation/`
-
+Phase 7/documentation/data_pipeline.png
 ### 15.3 Live Demonstration Plan
 
 The final demonstration covers:

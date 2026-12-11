@@ -45,6 +45,16 @@ A simple trigger could also perform this particular statement-level check. Howev
 
 In this project, the compound trigger ensures that restricted-day operations are rejected before they modify the table and that the attempted operation is recorded in the audit log.
 
+4.How Denied Operations Are Recorded**
+
+The procedure PR_LOG_FLIGHT_AUDIT uses the Oracle `PRAGMA AUTONOMOUS_TRANSACTION` feature. This allows the audit logging operation to run independently of the main transaction.
+
+When a restricted operation is attempted, the trigger calls the audit procedure with the result DENIED. The procedure inserts the attempt into FLIGHT_AUDIT_LOG and commits the audit record independently.
+
+After the audit record is saved, the trigger raises an application error to stop the original operation. Even though the attempted operation is rejected, its audit record remains in the database.
+
+The same mechanism records ALLOWED operations. If an error occurs while writing the audit record, the procedure rolls back its own transaction and raises the error.
+
 5. Database Triggers
 Triggers were implemented to enforce the restricted-day rules automatically whenever database operations are attempted.
 The following triggers were created:

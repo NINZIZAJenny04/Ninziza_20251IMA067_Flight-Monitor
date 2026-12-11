@@ -3,7 +3,7 @@
 -- Student ID: 20251IMA067
 -- Group: B
 -- Project: RwandAir Flight Schedule and Delay Monitoring System
--- Phase V: Function 3 - Count Delayed Flights
+-- Phase 5: Function 3 - Count Delayed Flights
 
 CREATE OR REPLACE FUNCTION FN_COUNT_DELAYED_FLIGHTS (
     P_MIN_DELAY IN NUMBER

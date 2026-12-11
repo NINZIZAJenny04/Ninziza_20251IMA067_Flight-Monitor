@@ -1,4 +1,4 @@
-# Phase VI: SQL Trace and TKPROF Performance Comparison
+# Phase 6: SQL Trace and TKPROF Performance Comparison
 
 ## 1. Introduction
 

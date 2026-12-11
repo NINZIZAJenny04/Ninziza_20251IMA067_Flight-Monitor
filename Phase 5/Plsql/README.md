@@ -93,11 +93,19 @@ The status of procedures, functions and packages can be checked using `USER_OBJE
 Compilation errors can be investigated using `USER_ERRORS` or `SHOW ERRORS`.
 
 Test scripts are also executed to confirm that the objects perform their intended operations. Screenshots of test results are provided as supporting evidence.
-
 ### Question 8: What naming convention will you use for procedures, functions, packages, cursors, exceptions, parameters and variables, and why does a convention matter?
 
-The project uses descriptive and consistent naming conventions:
+The project uses descriptive and consistent naming conventions to make the PL/SQL code easier to understand, maintain and troubleshoot.
 
 | Object | Naming convention | Example |
 |---|---|---|
-| Procedures | `PR_` | `PR_GENER
+| Procedures | `PR_` | `PR_GENERATE_DELAY_REPORT` |
+| Functions | `FN_` | `FN_CALCULATE_DELAY` |
+| Packages | `PKG_` | `PKG_FLIGHT_MANAGEMENT` |
+| Cursors | `CUR_` | `CUR_DELAYED_FLIGHTS` |
+| Exceptions | `EX_` | `EX_INVALID_FLIGHT_STATUS` |
+| Parameters | `P_` | `P_DELAY_THRESHOLD` |
+| Variables | `V_` | `V_DELAY_MINUTES` |
+| Constants | `C_` | `C_MAX_DELAY_MINUTES` |
+
+Consistent naming makes it easier to identify the purpose of each database object, distinguish parameters from local variables, and maintain the system as it grows.

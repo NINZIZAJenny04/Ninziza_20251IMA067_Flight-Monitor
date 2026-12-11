@@ -23,6 +23,7 @@ Test date	Day or condition	Expected result
 06-Dec-2026	Sunday	ALLOWED
 02-Jan-2027	Stored holiday	DENIED
 The tests confirmed that the function correctly identifies restricted and permitted dates.
+
 **Upcoming Holiday and Month/Year Boundary Handling**
 
 The `FN_CHECK_RESTRICTED_DAY` function checks the holiday table for a record matching the date supplied to the function. It uses `TRUNC()` to compare dates without considering the time portion.

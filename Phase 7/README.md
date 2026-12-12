@@ -42,11 +42,6 @@ Contains:
 - `README.md` – Phase 7 documentation.
 - `data_pipeline.drawio.png` – Project data pipeline diagram.
 
-### Screenshots
-Located in `Phase 7/screenshots/`.
-
-Contains additional project demonstration screenshots, where applicable.
-
 ### Presentation
 Located in `Phase 7/presentation/`.
 

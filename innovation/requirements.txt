@@ -1,3 +1,0 @@
-streamlit==1.68.0
-oracledb==26.2.0
-pandas
